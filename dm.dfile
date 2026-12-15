@@ -1,3 +1,4 @@
-FROM ghcr.io/anvilproject/anvil-rstudio-bioconductor:3.17.1
-    
-RUN Rscript -e 'BiocManager::install("dm")'
+FROM ghcr.io/anvilproject/anvil-rstudio-r46:3.23.0
+
+RUN Rscript -e 'BiocManager::install(c("dm", "readr", "lubridate", "remotes", "argparser"))'
+RUN Rscript -e 'remotes::install_github("Bioconductor/AnVILGCP", ref="07fc0f8", upgrade=FALSE)'
