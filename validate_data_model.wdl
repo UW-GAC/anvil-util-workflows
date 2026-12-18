@@ -72,7 +72,8 @@ task validate {
     }
 
     runtime {
-        docker: "uwgac/anvil-util-workflows:0.9.0"
+        #docker: "uwgac/anvil-util-workflows:0.9.0"
+        docker: "us-docker.pkg.dev/primed-cc/anvil-util-workflows/anvil-util-workflows:0.9.0"
         disks: "local-disk 16 SSD"
     }
 }
