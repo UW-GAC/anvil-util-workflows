@@ -6,6 +6,7 @@ workflow validate_data_model {
         String model_url
         String workspace_name
         String workspace_namespace
+        String project_id
         Boolean overwrite = false
         Boolean import_tables = false
         Boolean check_bucket_paths = true
@@ -40,6 +41,7 @@ task validate {
         String model_url
         String workspace_name
         String workspace_namespace
+        String project_id
         Boolean overwrite
         Boolean import_tables
         Boolean check_bucket_paths
@@ -48,6 +50,8 @@ task validate {
 
     command <<<
         set -e
+        export GOOGLE_PROJECT=~{project_id}
+        export GCLOUD_SDK_PATH=/usr
         Rscript /usr/local/anvil-util-workflows/validate_data_model.R \
             --table_files ~{write_map(table_files)} \
             --model_file ~{model_url} \
