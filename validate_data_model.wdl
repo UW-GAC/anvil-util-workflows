@@ -19,6 +19,7 @@ workflow validate_data_model {
                hash_id_nchar = hash_id_nchar,
                workspace_name = workspace_name,
                workspace_namespace = workspace_namespace,
+               project_id = project_id,
                overwrite = overwrite,
                import_tables = import_tables,
                check_bucket_paths = check_bucket_paths
